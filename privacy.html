@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How AI Animation Studio handles Google OAuth data, YouTube analytics, local records, optional AI processing, retention, and deletion.">
+  <meta name="theme-color" content="#f5f6f8">
+  <title>Privacy policy — AI Animation Studio</title>
+  <link rel="stylesheet" href="./site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="AI Animation Studio home"><span class="brand-mark" aria-hidden="true"><span></span></span><span class="brand-name">AI Animation Studio<small>PRIVATE WINDOWS WORKSPACE</small></span></a>
+    <nav class="site-nav" aria-label="Main navigation"><a href="./privacy.html" aria-current="page">Privacy</a><a href="./terms.html">Terms</a><a class="nav-contact" href="./contact.html">Contact</a></nav>
+  </header>
+  <main id="main" class="legal-main">
+    <div class="legal-heading">
+      <p class="eyebrow">Data practices · Phase 7 implementation</p>
+      <h1>Privacy policy</h1>
+      <p class="legal-intro">This notice describes the informational website and the private AI Animation Studio Windows application. It reflects the reviewed Phase 7 implementation as of 13 December 2026.</p>
+      <p class="updated">Last updated: 13 December 2026</p>
+    </div>
+
+    <div class="legal-layout">
+      <aside class="legal-index" aria-label="On this page"><p>On this page</p><a href="#website">This website</a><a href="#studio">The Studio</a><a href="#google">Google and YouTube</a><a href="#storage">Local storage and security</a><a href="#ai">AI and Studio Bridge</a><a href="#retention">Retention and deletion</a><a href="#transfers">Transfers and publishing</a><a href="#backups">Backups</a><a href="#contact">Contact</a></aside>
+      <article class="legal-copy">
+        <section id="website">
+          <h2>1. This website</h2>
+          <p>This is a static informational site hosted by GitHub Pages. It has no sign-in, contact form, advertising pixels, analytics script, or embedded third-party font. The site does not receive Animation Studio projects, OAuth tokens, YouTube data, or video files.</p>
+          <p>GitHub says it logs visitors’ IP addresses for security purposes. GitHub processes that information under its <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages documentation</a> and <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">Privacy Statement</a>. The site operator does not control GitHub’s hosting logs.</p>
+        </section>
+
+        <section id="studio">
+          <h2>2. The private Studio application</h2>
+          <p>AI Animation Studio is a locally operated Windows desktop application for its single owner. It is not a public SaaS or a multi-user service. The app processes information needed to create original animated videos, review channel performance, and manage the owner’s authorized YouTube activity.</p>
+          <ul>
+            <li><strong>Google authorization:</strong> the selected Desktop OAuth client details, authorization state, access and refresh tokens, channel identity, consent scope, timestamps, deployment-mode label, and grant deadline.</li>
+            <li><strong>YouTube and analytics:</strong> channel and video inventory, upload status, video identifiers, report names and returned rows. Analytics can include views, engagement, traffic sources, audience age and gender groups, geography, device categories, and video retention where Google returns them.</li>
+            <li><strong>Production records:</strong> story and script text, instructions, metadata, approvals, model assessments, settings, queue and job history, file hashes, local memory, logs, audio, captions, previews, and master files.</li>
+            <li><strong>Transfer records:</strong> a video identifier, resumable transfer state, offsets, revision details, confirmation records, and a protected resumable-session URL.</li>
+          </ul>
+          <p>These records are used by the owner’s local workflow. They are not uploaded to this website.</p>
+        </section>
+
+        <section id="google">
+          <h2>3. Google OAuth and YouTube APIs</h2>
+          <p>The desktop app uses Google’s installed-application authorization-code flow with PKCE. It checks the requested scopes and the connected channel before saving a grant. Read-only access requests YouTube and YouTube Analytics read scopes. A separate consent step requests the YouTube editing scope. That scope can permit more than the narrow operations exposed by the reviewed dashboard.</p>
+          <p>The current Google Cloud project has YouTube Data API v3 and YouTube Analytics API enabled. The YouTube Reporting API remains disabled. The app contains code that checks for a matching reach-report job when analytics are requested; with the Reporting API disabled, reach reports are unavailable.</p>
+          <p>The local app applies a maximum seven-day deadline to a new grant when its local mode is set to Testing. A fresh grant in local Production mode has no artificial seven-day deadline, but Google-supplied expiration still applies. The local setting does not verify or change Google Cloud’s publishing status. Existing grants keep their stored mode and deadline. After an actual Google Cloud status transition, fresh consent is required to obtain a grant under the new mode.</p>
+          <p>Google may expire or revoke authorization. The app checks deadlines before use. An invalid refresh grant or an authorization failure on the usual identity or YouTube API path removes the local account grant. A transient network error preserves the grant for retry. The optional Reporting API request path can report an authorization error without automatically clearing the local grant. A locally valid record is not a live Google revocation check.</p>
+          <p>For more information, see Google’s <a href="https://developers.google.com/terms/api-services-user-data-policy">API Services User Data Policy</a> and the <a href="https://developers.google.com/youtube/terms/developer-policies">YouTube API Services Developer Policies</a>.</p>
+        </section>
+
+        <section id="storage">
+          <h2>4. Local storage and security</h2>
+          <p>The OAuth credential vault is stored under the current Windows user’s Local AppData and protected with Windows DPAPI for that user. The app also applies an account-specific directory permission during client import. A different Windows account cannot use that DPAPI-protected vault as the same user.</p>
+          <p>SQLite databases, application logs, production files, and workspace folders do not receive app-level DPAPI encryption. They rely on Windows and workspace file permissions. Local applications, administrator-level access, malware, and trusted local tools are part of the security boundary. Logs and worker output can contain details from scripts, user inputs, and local tool activity.</p>
+          <p>The dashboard runs on loopback and uses short-lived local session and media capabilities. Google tokens are not sent to the dashboard’s JavaScript. The local Studio Bridge described below can return information to a trusted client.</p>
+        </section>
+
+        <section id="ai">
+          <h2>5. Local AI, optional external AI, and Studio Bridge</h2>
+          <p>The normal creative path uses a local Ollama service with cloud mode disabled, together with local speech synthesis, transcription, rendering, and editing tools.</p>
+          <p>External OpenAI editorial processing is optional. The owner must enable it and choose that provider. The reviewed path sends selected script text and instructions to the OpenAI Responses API with the request’s <code>store</code> setting set to <code>false</code>. It does not attach YouTube credentials, raw analytics, or video files to that editorial request. The request setting is not a provider-wide retention guarantee. OpenAI’s own terms and privacy information apply to its processing.</p>
+          <p>Studio Bridge is a local MCP process using standard input and output; it opens no network listener. Its default tools are read-only. Proposal tools require an explicit opt-in flag. Bridge responses can include local status, history, story or pilot material, analytics, evidence, errors, and memory. A connected client receives those responses and may process or transmit them outside the computer. The app cannot control that client’s later handling.</p>
+          <p>Studio Memory is a local activity record used as context in some production prompts. The reviewed implementation does not establish a separate persistent memory service or model-training process.</p>
+        </section>
+
+        <section id="retention">
+          <h2>6. Retention, clearing, and deletion</h2>
+          <p>The Analytics view requests a 28-day window of recent reports. That query window is not a deletion deadline. Analytics cache entries have a 24-hour freshness check and are cleared when relevant app code accesses them. There is no independent background purge timer, so stale cache values may remain while the Studio is inactive.</p>
+          <p>The dashboard displays recent activity, but the reviewed SQLite log table has no pruning path. Other project, queue, approval, inventory, verification, transfer, and memory records do not have a blanket expiry in the reviewed code.</p>
+          <p>The app provides a <strong>Clear reports</strong> action. A successful local disconnect or explicit Google revocation also clears the analytics caches. These actions do not delete all Google-derived records, project files, logs, local memory, SQLite journal files, or backups. Clearing a SQLite value is logical clearing; it is not a promise of forensic erasure from storage media.</p>
+          <p>Local disconnect removes the saved local Google grant but does not revoke it at Google. Explicit revocation makes a request to Google first; if that request fails, the local account grant is retained. Neither action deletes the imported OAuth client file at its original location. Google-held data remains subject to Google’s systems and the owner’s controls there.</p>
+          <p>The reviewed implementation does not provide one complete, request-driven deletion process for every API-derived record or a periodic purge of inactive copies. Do not assume that deleting a cache or disconnecting an account removes all local records.</p>
+        </section>
+
+        <section id="transfers">
+          <h2>7. YouTube transfers and publishing controls</h2>
+          <p>The reviewed dashboard flow requires owner approval tied to the content revision, a channel check, and explicit transfer confirmation. Transfers request private visibility and do not notify subscribers. A private upload remains on YouTube until the owner changes or deletes it there.</p>
+          <p>The dashboard blocks public publishing and scheduled YouTube release actions. Legacy transfer code still contains public and scheduling branches. The statement describes the reviewed dashboard path; it is not a security certification or a guarantee about future code changes. Production modes and manual worker polling do not by themselves establish a date-based scheduler. The reviewed source does not demonstrate a recurring scheduled YouTube publisher.</p>
+        </section>
+
+        <section id="backups">
+          <h2>8. Backups</h2>
+          <p>The Studio does not provide a single automatic backup-erasure lifecycle for its records. Backups created by the owner or by the Windows/workspace environment are outside the app’s report-clearing and account-disconnect actions. The owner must manage retention and deletion of those copies separately.</p>
+        </section>
+
+        <section id="contact">
+          <h2>9. Contact and updates</h2>
+          <p>For questions about this notice or the private application, use the <a href="./contact.html">Contact page</a>. This public notice may be updated when the application’s data practices change.</p>
+        </section>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer"><a class="footer-brand" href="./">AI Animation Studio</a><p>Private Windows software. This website does not provide public access to the application.</p><nav aria-label="Footer navigation"><a href="./privacy.html" aria-current="page">Privacy</a><a href="./terms.html">Terms</a><a href="./contact.html">Contact</a></nav><small>© 2026 AI Animation Studio. Not affiliated with or endorsed by Google or YouTube.</small></footer>
+</body>
+</html>
