@@ -16,10 +16,10 @@
   </header>
   <main id="main" class="legal-main">
     <div class="legal-heading">
-      <p class="eyebrow">Data practices · Phase 7 implementation</p>
+      <p class="eyebrow">Data practices · Phase 8 implementation</p>
       <h1>Privacy policy</h1>
-      <p class="legal-intro">This notice describes the informational website and the private AI Animation Studio Windows application. It reflects the reviewed Phase 7 implementation as of 13 December 2026.</p>
-      <p class="updated">Last updated: 13 December 2026</p>
+      <p class="legal-intro">This notice describes the informational website and the private AI Animation Studio Windows application. It reflects the reviewed Phase 8 implementation as of 14 December 2026.</p>
+      <p class="updated">Last updated: 14 December 2026</p>
     </div>
 
     <div class="legal-layout">
@@ -48,7 +48,7 @@
           <p>The desktop app uses Google’s installed-application authorization-code flow with PKCE. It checks the requested scopes and the connected channel before saving a grant. Read-only access requests YouTube and YouTube Analytics read scopes. A separate consent step requests the YouTube editing scope. That scope can permit more than the narrow operations exposed by the reviewed dashboard.</p>
           <p>The current Google Cloud project has YouTube Data API v3 and YouTube Analytics API enabled. The YouTube Reporting API remains disabled. The app contains code that checks for a matching reach-report job when analytics are requested; with the Reporting API disabled, reach reports are unavailable.</p>
           <p>The local app applies a maximum seven-day deadline to a new grant when its local mode is set to Testing. A fresh grant in local Production mode has no artificial seven-day deadline, but Google-supplied expiration still applies. The local setting does not verify or change Google Cloud’s publishing status. Existing grants keep their stored mode and deadline. After an actual Google Cloud status transition, fresh consent is required to obtain a grant under the new mode.</p>
-          <p>Google may expire or revoke authorization. The app checks deadlines before use. An invalid refresh grant or an authorization failure on the usual identity or YouTube API path removes the local account grant. A transient network error preserves the grant for retry. The optional Reporting API request path can report an authorization error without automatically clearing the local grant. A locally valid record is not a live Google revocation check.</p>
+          <p>Google may expire or revoke authorization. The app checks the saved grant before use. In the dashboard’s Google client, an invalid grant or final HTTP 401 response triggers local cleanup. A transient network error preserves the grant for retry. <strong>Disconnect</strong> and <strong>Clear local YouTube data</strong> remove local authorization records but do not ask Google to revoke the grant. <strong>Revoke</strong> requests revocation from Google before local removal; if that request fails, the local grant is retained. A local grant record does not prove that Google still considers the authorization active.</p>
           <p>For more information, see Google’s <a href="https://developers.google.com/terms/api-services-user-data-policy">API Services User Data Policy</a> and the <a href="https://developers.google.com/youtube/terms/developer-policies">YouTube API Services Developer Policies</a>.</p>
         </section>
 
@@ -63,17 +63,19 @@
           <h2>5. Local AI, optional external AI, and Studio Bridge</h2>
           <p>The normal creative path uses a local Ollama service with cloud mode disabled, together with local speech synthesis, transcription, rendering, and editing tools.</p>
           <p>External OpenAI editorial processing is optional. The owner must enable it and choose that provider. The reviewed path sends selected script text and instructions to the OpenAI Responses API with the request’s <code>store</code> setting set to <code>false</code>. It does not attach YouTube credentials, raw analytics, or video files to that editorial request. The request setting is not a provider-wide retention guarantee. OpenAI’s own terms and privacy information apply to its processing.</p>
+          <p>The owner may also run the separate Codex CLI while signed in to the Codex service. Codex processing is not part of the Studio’s offline, local AI path. Task prompts and selected tool results can include unpublished scripts, production memory, and authorized cached analytics, which are processed by the Codex service. The Studio does not use a third-party memory integration for this work. Local JSON receipts retain timing, selected model, usage, tools, and a decision summary. They omit raw MCP responses, CLI diagnostic streams, authentication material, and session URLs.</p>
           <p>Studio Bridge is a local MCP process using standard input and output; it opens no network listener. Its default tools are read-only. Proposal tools require an explicit opt-in flag. Bridge responses can include local status, history, story or pilot material, analytics, evidence, errors, and memory. A connected client receives those responses and may process or transmit them outside the computer. The app cannot control that client’s later handling.</p>
           <p>Studio Memory is a local activity record used as context in some production prompts. The reviewed implementation does not establish a separate persistent memory service or model-training process.</p>
         </section>
 
         <section id="retention">
           <h2>6. Retention, clearing, and deletion</h2>
-          <p>The Analytics view requests a 28-day window of recent reports. That query window is not a deletion deadline. Analytics cache entries have a 24-hour freshness check and are cleared when relevant app code accesses them. There is no independent background purge timer, so stale cache values may remain while the Studio is inactive.</p>
-          <p>The dashboard displays recent activity, but the reviewed SQLite log table has no pruning path. Other project, queue, approval, inventory, verification, transfer, and memory records do not have a blanket expiry in the reviewed code.</p>
-          <p>The app provides a <strong>Clear reports</strong> action. A successful local disconnect or explicit Google revocation also clears the analytics caches. These actions do not delete all Google-derived records, project files, logs, local memory, SQLite journal files, or backups. Clearing a SQLite value is logical clearing; it is not a promise of forensic erasure from storage media.</p>
-          <p>Local disconnect removes the saved local Google grant but does not revoke it at Google. Explicit revocation makes a request to Google first; if that request fails, the local account grant is retained. Neither action deletes the imported OAuth client file at its original location. Google-held data remains subject to Google’s systems and the owner’s controls there.</p>
-          <p>The reviewed implementation does not provide one complete, request-driven deletion process for every API-derived record or a periodic purge of inactive copies. Do not assume that deleting a cache or disconnecting an account removes all local records.</p>
+          <p>The Analytics view can request reports for a 28-day period. This query window is not a storage or deletion period. Analytics and inventory entries are checked and aged out after 24 hours when the dashboard is used. Cleanup is access-driven; there is no background purge while the Studio is closed.</p>
+          <p>Remote inspection, status, and write-echo records are checked against their timestamps. The dashboard clears untrusted or expired responses and applies a 29-day maximum. A verified inspection refreshes the observation time for its matching remote record. Undated write echoes are discarded.</p>
+          <p>Dashboard history rotates at 29 days during app use. <strong>Clear local YouTube data</strong> also clears that history. Because cleanup runs during use, records can remain past those periods while the computer is off or the app is unopened. Production journals, creator drafts, decisions, licenses, media, signoffs, and local content hashes are not removed by this action.</p>
+          <p>The owner can use <strong>Clear local YouTube data</strong> with its one-time confirmation to remove local DPAPI account and resume records, clear local API-response caches and console history, and redact remote associations. This action disconnects the Studio locally but does not contact Google to revoke authorization. <strong>Disconnect</strong> and <strong>Revoke</strong> also run local cleanup. <strong>Revoke</strong> separately requests revocation at Google first; if that request fails, the local grant is retained. Invalid grants and final HTTP 401 responses handled through the dashboard Google client trigger cleanup. No local action here deletes a video stored by YouTube. Use YouTube to delete remote content.</p>
+          <p>Local clearing does not remove every related file or copy. It does not erase production journals, drafts, decisions, licenses, media, signoffs, content hashes, SQLite journal data, owner-created backups, or an imported OAuth client file from its original location. Clearing a database record is not a guarantee of forensic erasure from storage media. Google-held data remains subject to Google’s systems and the owner’s controls there.</p>
+          <p>YouTube’s Developer Policies require an API client to delete stored user-related data as soon as possible and within seven calendar days after a deletion request. The owner must review the applicable local and backup copies and complete deletion within that period. The Studio’s use-driven cleanup is not an automatic deletion guarantee while the computer is off or the app is closed. See the <a href="https://developers.google.com/youtube/terms/developer-policies">YouTube API Services Developer Policies, section III.E</a>.</p>
         </section>
 
         <section id="transfers">
@@ -84,7 +86,7 @@
 
         <section id="backups">
           <h2>8. Backups</h2>
-          <p>The Studio does not provide a single automatic backup-erasure lifecycle for its records. Backups created by the owner or by the Windows/workspace environment are outside the app’s report-clearing and account-disconnect actions. The owner must manage retention and deletion of those copies separately.</p>
+          <p>Owner-controlled archives and other backups may contain older YouTube API data. The Studio’s local clearing and dashboard-retention controls do not erase those external copies. The owner must review historical copies when handling a deletion request and remove applicable API data within the required period. Original creative files may be preserved separately from API-bearing copies. The Studio cannot guarantee that every backup or external copy is deleted automatically.</p>
         </section>
 
         <section id="contact">
